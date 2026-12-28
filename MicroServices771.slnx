@@ -1,0 +1,8 @@
+<Solution>
+  <Project Path="BookStoreAPI/BookStoreAPI.csproj" Id="9cfc2626-3722-4be4-baca-8689f5ceff65" />
+  <Project Path="docker-compose.dcproj">
+    <Build />
+  </Project>
+  <Project Path="Gateway/Gateway.csproj" Id="c75fe902-03d5-46dd-9a97-5018161d5ea5" />
+  <Project Path="TodoListAPI/TodoListAPI.csproj" Id="33c38dc6-606d-4cdf-9c93-7e20fd3855c8" />
+</Solution>

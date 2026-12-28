@@ -1,0 +1,47 @@
+name: dockercompose8665880759648091645
+services:
+  bookstoreapi:
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_HTTP_PORTS: "8080"
+    image: bookstoreapi
+    networks:
+      default: null
+    build:
+      context: D:\EGITMEN YEDEK\ilkerhoca\mcsd771\MicroServices771
+      dockerfile: BookStoreAPI/Dockerfile
+    ports:
+      - mode: ingress
+        target: 8080
+        protocol: tcp
+  gateway:
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_HTTP_PORTS: "8080"
+    image: gateway
+    networks:
+      default: null
+    build:
+      context: D:\EGITMEN YEDEK\ilkerhoca\mcsd771\MicroServices771
+      dockerfile: Gateway/Dockerfile
+    ports:
+      - mode: ingress
+        target: 8080
+        protocol: tcp
+  todolistapi:
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_HTTP_PORTS: "8080"
+    image: todolistapi
+    networks:
+      default: null
+    build:
+      context: D:\EGITMEN YEDEK\ilkerhoca\mcsd771\MicroServices771
+      dockerfile: TodoListAPI/Dockerfile
+    ports:
+      - mode: ingress
+        target: 8080
+        protocol: tcp
+networks:
+  default:
+    name: dockercompose8665880759648091645_default

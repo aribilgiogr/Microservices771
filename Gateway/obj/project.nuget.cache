@@ -1,0 +1,19 @@
+{
+  "version": 2,
+  "dgSpecHash": "FlBtfOTW5Sk=",
+  "success": true,
+  "projectFilePath": "d:\\EGITMEN YEDEK\\ilkerhoca\\mcsd771\\MicroServices771\\Gateway\\Gateway.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\ARIBILGI\\.nuget\\packages\\fluentvalidation\\12.2.0\\fluentvalidation.12.2.0.nupkg.sha512",
+    "C:\\Users\\ARIBILGI\\.nuget\\packages\\ipaddressrange\\6.3.0\\ipaddressrange.6.3.0.nupkg.sha512",
+    "C:\\Users\\ARIBILGI\\.nuget\\packages\\microsoft.aspnetcore.jsonpatch\\10.0.16\\microsoft.aspnetcore.jsonpatch.10.0.16.nupkg.sha512",
+    "C:\\Users\\ARIBILGI\\.nuget\\packages\\microsoft.aspnetcore.middlewareanalysis\\10.0.15\\microsoft.aspnetcore.middlewareanalysis.10.0.15.nupkg.sha512",
+    "C:\\Users\\ARIBILGI\\.nuget\\packages\\microsoft.aspnetcore.mvc.newtonsoftjson\\10.0.16\\microsoft.aspnetcore.mvc.newtonsoftjson.10.0.16.nupkg.sha512",
+    "C:\\Users\\ARIBILGI\\.nuget\\packages\\microsoft.extensions.diagnosticadapter\\3.1.32\\microsoft.extensions.diagnosticadapter.3.1.32.nupkg.sha512",
+    "C:\\Users\\ARIBILGI\\.nuget\\packages\\microsoft.visualstudio.azure.containers.tools.targets\\1.24.2-preview.1\\microsoft.visualstudio.azure.containers.tools.targets.1.24.2-preview.1.nupkg.sha512",
+    "C:\\Users\\ARIBILGI\\.nuget\\packages\\newtonsoft.json\\13.0.3\\newtonsoft.json.13.0.3.nupkg.sha512",
+    "C:\\Users\\ARIBILGI\\.nuget\\packages\\newtonsoft.json.bson\\1.0.2\\newtonsoft.json.bson.1.0.2.nupkg.sha512",
+    "C:\\Users\\ARIBILGI\\.nuget\\packages\\ocelot\\25.0.3\\ocelot.25.0.3.nupkg.sha512"
+  ],
+  "logs": []
+}

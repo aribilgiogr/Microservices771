@@ -1,0 +1,70 @@
+services:
+  gateway:
+    image: ${DOCKER_REGISTRY-}gateway
+    build:
+      context: .
+      dockerfile: Gateway/Dockerfile
+    depends_on:
+      - bookstoreapi
+      - todolistapi
+    networks:
+      - micro_net
+    volumes:
+      - ./Gateway/ocelot.json:/app/ocelot.json
+    ports:
+      - "5000:8080"
+
+  bookstoreapi:
+    image: ${DOCKER_REGISTRY-}bookstoreapi
+    build:
+      context: .
+      dockerfile: BookStoreAPI/Dockerfile
+    networks:
+      - micro_net
+    depends_on:
+      - mongo
+
+  mongo:
+    image: mongo:7
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: admin
+      MONGO_INITDB_ROOT_PASSWORD: P@ssw0rd
+    ports:
+      - "27027:27017"
+    volumes:
+      - mongo_data:/data/db
+    networks:
+      - micro_net
+
+  todolistapi:
+    image: ${DOCKER_REGISTRY-}todolistapi
+    build:
+      context: .
+      dockerfile: TodoListAPI/Dockerfile
+    networks:
+      - micro_net
+    depends_on:
+      - postgres
+  
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: P@ssw0rd
+      POSTGRES_DB: tododb
+    ports:
+      - "5442:5432"
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    networks:
+      - micro_net
+
+networks:
+  micro_net:
+    driver: bridge
+
+volumes:
+  pg_data:
+  mongo_data:

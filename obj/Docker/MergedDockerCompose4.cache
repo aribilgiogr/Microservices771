@@ -1,0 +1,101 @@
+name: dockercompose8665880759648091645
+services:
+  bookstoreapi:
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_HTTP_PORTS: "8080"
+    image: bookstoreapi
+    networks:
+      micro_net: null
+    build:
+      context: D:\EGITMEN YEDEK\ilkerhoca\mcsd771\MicroServices771
+      dockerfile: BookStoreAPI/Dockerfile
+    depends_on:
+      mongo:
+        condition: service_started
+        required: true
+    ports:
+      - mode: ingress
+        target: 8080
+        protocol: tcp
+  gateway:
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_HTTP_PORTS: "8080"
+    image: gateway
+    networks:
+      micro_net: null
+    build:
+      context: D:\EGITMEN YEDEK\ilkerhoca\mcsd771\MicroServices771
+      dockerfile: Gateway/Dockerfile
+    depends_on:
+      bookstoreapi:
+        condition: service_started
+        required: true
+      todolistapi:
+        condition: service_started
+        required: true
+    ports:
+      - mode: ingress
+        target: 8080
+        protocol: tcp
+  mongo:
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_ROOT_PASSWORD: P@ssw0rd
+      MONGO_INITDB_ROOT_USERNAME: admin
+    image: mongo:7
+    networks:
+      micro_net: null
+    volumes:
+      - type: volume
+        source: mongo_data
+        target: /data/db
+        volume: {}
+    ports:
+      - mode: ingress
+        target: 27017
+        published: "27017"
+        protocol: tcp
+  postgres:
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: tododb
+      POSTGRES_PASSWORD: P@ssw0rd
+      POSTGRES_USER: admin
+    image: postgres:16-alpine
+    networks:
+      micro_net: null
+    volumes:
+      - type: volume
+        source: pg_data
+        target: /var/lib/postgresql/data
+        volume: {}
+    ports:
+      - mode: ingress
+        target: 5432
+        published: "5432"
+        protocol: tcp
+  todolistapi:
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_HTTP_PORTS: "8080"
+    image: todolistapi
+    networks:
+      micro_net: null
+    build:
+      context: D:\EGITMEN YEDEK\ilkerhoca\mcsd771\MicroServices771
+      dockerfile: TodoListAPI/Dockerfile
+    ports:
+      - mode: ingress
+        target: 8080
+        protocol: tcp
+networks:
+  micro_net:
+    name: dockercompose8665880759648091645_micro_net
+    driver: bridge
+volumes:
+  mongo_data:
+    name: dockercompose8665880759648091645_mongo_data
+  pg_data:
+    name: dockercompose8665880759648091645_pg_data
